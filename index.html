@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUBODH AI STUDIO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b13;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 12px;text-align:center;
+ background:linear-gradient(120deg,#101c35,#241044);
+ border-bottom:2px solid #00d9ff;
+}
+header h1{color:#00e5ff;margin:0;font-size:25px}
+header p{color:#bbb;font-size:12px}
+.container{padding:12px;max-width:900px;margin:auto}
+.card{
+ background:#151b29;border:1px solid #29354a;
+ border-radius:14px;padding:15px;margin-bottom:14px;
+}
+h2{font-size:17px;color:#00d9ff;margin-top:0}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0;
+ background:#080e1b;color:white;
+ border:1px solid #36445e;border-radius:8px;
+}
+button{
+ width:100%;padding:13px;margin:6px 0;
+ border:0;border-radius:9px;
+ background:linear-gradient(90deg,#008cff,#763cff);
+ color:white;font-weight:bold;font-size:14px;
+}
+button:active{opacity:.7}
+video{width:100%;background:black;border-radius:10px}
+canvas{width:100%;background:black;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+small{color:#aaa}
+input[type=range]{padding:0}
+#status{color:#00e5ff;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🔥 SUBODH AI STUDIO</h1>
+<p>PROFESSIONAL GAMING VIDEO EDITOR</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🎮 VIDEO IMPORT</h2>
+<input type="file" id="videoFile" accept="video/*">
+<video id="video" controls playsinline></video>
+<small>अपना Free Fire Gameplay अपलोड करें।</small>
+</div>
+
+<div class="card">
+<h2>🎬 LIVE EDITING PREVIEW</h2>
+<canvas id="canvas" width="720" height="1280"></canvas>
+<div class="row">
+<button onclick="playVideo()">▶ PLAY</button>
+<button onclick="pauseVideo()">⏸ PAUSE</button>
+</div>
+</div>
+
+<div class="card">
+<h2>✂️ VIDEO EDITING</h2>
+<label>Video Speed</label>
+<select id="speed">
+<option value="1">Normal</option>
+<option value=".5">Slow Motion</option>
+<option value=".75">Slow</option>
+<option value="1.5">Fast</option>
+<option value="2">2X</option>
+</select>
+
+<label>Video Format</label>
+<select id="ratio">
+<option value="9:16">9:16 Reels / Shorts</option>
+<option value="16:9">16:9 YouTube</option>
+<option value="1:1">1:1 Square</option>
+</select>
+
+<label>Brightness</label>
+<input type="range" id="brightness" min="50" max="180" value="100">
+
+<label>Contrast</label>
+<input type="range" id="contrast" min="50" max="200" value="110">
+
+<label>Saturation</label>
+<input type="range" id="saturation" min="0" max="200" value="120">
+
+<label>Zoom</label>
+<input type="range" id="zoom" min="100" max="160" value="100">
+</div>
+
+<div class="card">
+<h2>🎵 BACKGROUND MUSIC</h2>
+<input type="file" id="musicFile" accept="audio/*">
+<label>Music Volume</label>
+<input type="range" id="musicVolume" min="0" max="100" value="35">
+<audio id="music" loop></audio>
+<button onclick="toggleMusic()">🎵 PLAY / PAUSE MUSIC</button>
+</div>
+
+<div class="card">
+<h2>💥 GAMING SOUND EFFECTS</h2>
+<p>अपनी साउंड फाइल अपलोड करें।</p>
+
+<label>Headshot Sound</label>
+<input type="file" id="headSound" accept="audio/*">
+
+<label>Kill Sound</label>
+<input type="file" id="killSound" accept="audio/*">
+
+<label>Booyah Sound</label>
+<input type="file" id="winSound" accept="audio/*">
+
+<button onclick="playEffect('headSound')">💥 HEADSHOT SOUND</button>
+<button onclick="playEffect('killSound')">⚡ KILL SOUND</button>
+<button onclick="playEffect('winSound')">🏆 BOOYAH SOUND</button>
+</div>
+
+<div class="card">
+<h2>✍️ CAPTION EDITOR</h2>
+<textarea id="captionText" rows="3"
+placeholder="अपना वीडियो कैप्शन लिखें..."></textarea>
+
+<label>Caption Color</label>
+<input type="color" id="captionColor" value="#ffffff">
+
+<label>Caption Size</label>
+<input type="range" id="captionSize" min="20" max="65" value="35">
+
+<button onclick="updateCaption()">ADD CAPTION</button>
+<button onclick="clearCaption()">REMOVE CAPTION</button>
+</div>
+
+<div class="card">
+<h2>✨ VIDEO EFFECTS</h2>
+<div class="row">
+<button onclick="setEffect('none')">NORMAL</button>
+<button onclick="setEffect('cinema')">CINEMATIC</button>
+<button onclick="setEffect('vivid')">VIVID</button>
+<button onclick="setEffect('mono')">BLACK & WHITE</button>
+<button onclick="setEffect('gaming')">GAMING</button>
+<button onclick="setEffect('vintage')">VINTAGE</button>
+</div>
+</div>
+
+<div class="card">
+<h2>📤 EXPORT VIDEO</h2>
+<p>वीडियो को एडिट करके WebM फॉर्मेट में रिकॉर्ड करें।</p>
+<button onclick="startExport()">🔴 START EXPORT</button>
+<button onclick="stopExport()">⏹ STOP & SAVE VIDEO</button>
+<p id="status">Ready for editing</p>
+<a id="download" style="color:#00e5ff;display:none">
+Download Edited Video
+</a>
+</div>
+
+<div class="card">
+<h2>📱 SOCIAL MEDIA</h2>
+<p>वीडियो डाउनलोड करके अपने अकाउंट पर अपलोड करें।</p>
+<button onclick="shareVideo()">SHARE VIDEO</button>
+<small>Instagram और Facebook पर सीधे ऑटो पोस्ट करने के लिए Meta API कनेक्शन अलग से चाहिए।</small>
+</div>
+
+</div>
+
+<script>
+const video=document.getElementById("video");
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+const music=document.getElementById("music");
+
+let caption="";
+let effect="none";
+let recorder=null;
+let chunks=[];
+let audioContext=null;
+let musicSource=null;
+let musicGain=null;
+let audioDestination=null;
+let exportStream=null;
+let animation=null;
+
+document.getElementById("videoFile").onchange=e=>{
+ const f=e.target.files[0];
+ if(f){
+ video.src=URL.createObjectURL(f);
+ video.load();
+ }
+};
+
+document.getElementById("musicFile").onchange=e=>{
+ const f=e.target.files[0];
+ if(f){
+ music.src=URL.createObjectURL(f);
+ }
+};
+
+function playVideo(){
+ video.play();
+}
+function pauseVideo(){
+ video.pause();
+}
+function toggleMusic(){
+ if(!music.src)return alert("Music upload करें");
+ if(music.paused)music.play();
+ else music.pause();
+}
+
+function playEffect(id){
+ const f=document.getElementById(id).files[0];
+ if(!f)return alert("Sound upload करें");
+ const a=new Audio(URL.createObjectURL(f));
+ a.play();
+}
+
+function updateCaption(){
+ caption=document.getElementById("captionText").value;
+}
+function clearCaption(){
+ caption="";
+ document.getElementById("captionText").value="";
+}
+
+function setEffect(e){
+ effect=e;
+}
+
+function draw(){
+ const ratio=document.getElementById("ratio").value;
+ let w=720,h=1280;
+
+ if(ratio==="16:9"){w=1280;h=720}
+ if(ratio==="1:1"){w=900;h=900}
+
+ if(canvas.width!==w||canvas.height!==h){
+ canvas.width=w;canvas.height=h;
+ }
+
+ ctx.fillStyle="black";
+ ctx.fillRect(0,0,w,h);
+
+ if(video.readyState>=2){
+ const z=Number(document.getElementById("zoom").value)/100;
+ const scale=Math.max(w/video.videoWidth,h/video.videoHeight)*z;
+ const dw=video.videoWidth*scale;
+ const dh=video.videoHeight*scale;
+ ctx.save();
+
+ let filter="";
+ if(effect==="cinema")filter="contrast(1.3) saturate(1.2)";
+ if(effect==="vivid")filter="saturate(1.8) contrast(1.15)";
+ if(effect==="mono")filter="grayscale(1)";
+ if(effect==="gaming")filter="contrast(1.4) saturate(1.5)";
+ if(effect==="vintage")filter="sepia(.5) contrast(1.1)";
+
+ const b=document.getElementById("brightness").value;
+ const c=document.getElementById("contrast").value;
+ const s=document.getElementById("saturation").value;
+
+ ctx.filter=filter+
+ " brightness("+b+"%) contrast("+c+"%) saturate("+s+"%)";
+
+ ctx.drawImage(video,(w-dw)/2,(h-dh)/2,dw,dh);
+ ctx.restore();
+ }
+
+ if(caption){
+ const size=Number(document.getElementById("captionSize").value);
+ ctx.save();
+ ctx.font="bold "+size+"px Arial";
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ ctx.lineWidth=5;
+ ctx.strokeStyle="black";
+ ctx.fillStyle=document.getElementById("captionColor").value;
+
+ const lines=caption.split("\n");
+ lines.forEach((line,i)=>{
+ const y=h*.82+i*(size+12);
+ ctx.strokeText(line,w/2,y);
+ ctx.fillText(line,w/2,y);
+ });
+ ctx.restore();
+ }
+
+ animation=requestAnimationFrame(draw);
+}
+draw();
+
+document.getElementById("speed").onchange=e=>{
+ video.playbackRate=Number(e.target.value);
+};
+
+function startExport(){
+ if(!video.src)return alert("पहले वीडियो अपलोड करें");
+ if(!window.MediaRecorder||!canvas.captureStream){
+ return alert("आपका ब्राउज़र वीडियो एक्सपोर्ट सपोर्ट नहीं करता");
+ }
+ if(video.paused)return alert("पहले वीडियो Play करें");
+
+ chunks=[];
+ audioContext=new AudioContext();
+ audioDestination=audioContext.createMediaStreamDestination();
+
+ const videoStream=canvas.captureStream(30);
+
+ try{
+ const videoAudio=audioContext.createMediaElementSource(video);
+ const videoGain=audioContext.createGain();
+ videoGain.gain.value=1;
+ videoAudio.connect(videoGain);
+ videoGain.connect(audioDestination);
+ }catch(e){}
+
+ if(music.src){
+ try{
+ musicSource=audioContext.createMediaElementSource(music);
+ musicGain=audioContext.createGain();
+ musicGain.gain.value=
+ Number(document.getElementById("musicVolume").value)/100;
+ musicSource.connect(musicGain);
+ musicGain.connect(audioDestination);
+ music.play().catch(()=>{});
+ }catch(e){}
+ }
+
+ const tracks=[
+ ...videoStream.getVideoTracks(),
+ ...audioDestination.stream.getAudioTracks()
+ ];
+ exportStream=new MediaStream(tracks);
+
+ let type=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+ ?"video/webm;codecs=vp9":"video/webm";
+
+ recorder=new MediaRecorder(exportStream,{mimeType:type});
+ recorder.ondataavailable=e=>{
+ if(e.data.size>0)chunks.push(e.data);
+ };
+ recorder.onstop=()=>{
+ const blob=new Blob(chunks,{type:"video/webm"});
+ const url=URL.createObjectURL(blob);
+ const link=document.getElementById("download");
+ link.href=url;
+ link.download="Subodh-AI-Edited.webm";
+ link.style.display="block";
+ link.innerText="⬇ DOWNLOAD EDITED VIDEO";
+ document.getElementById("status").innerText="Export Complete!";
+ };
+ recorder.start(1000);
+ document.getElementById("status").innerText="Recording...";
+}
+
+function stopExport(){
+ if(recorder&&recorder.state==="recording"){
+ recorder.stop();
+ music.pause();
+ }
+}
+
+async function shareVideo(){
+ if(!chunks.length)return alert("पहले वीडियो Export करें");
+ const file=new File(
+ [new Blob(chunks,{type:"video/webm"})],
+ "Subodh-AI-Video.webm",
+ {type:"video/webm"}
+ );
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+ try{await navigator.share({files:[file],title:"My Gaming Video"})}
+ catch(e){}
+ }else{
+ alert("Download लिंक से वीडियो डाउनलोड करें और शेयर करें");
+ }
+}
+</script>
+
+</body>
+</html>
